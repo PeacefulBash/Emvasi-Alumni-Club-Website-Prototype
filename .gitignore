@@ -1,0 +1,20 @@
+# Ignore system and temp files
+*.log
+*.tmp
+*.bak
+*.ini
+*.env
+
+# Ignore dependency or IDE folders
+vendor/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+
+# Ignore uploaded and cache files
+uploads/
+cache/
+
+# Ignore general XAMPP files, but not your project itself
+# If your project is inside htdocs, don't put 'htdocs/' here

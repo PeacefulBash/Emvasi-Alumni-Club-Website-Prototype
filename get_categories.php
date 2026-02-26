@@ -1,5 +1,5 @@
 <?php
-include('includes/dbConfig.php');
+include('dbConfig.php');
 
 header('Content-Type: application/json');
 

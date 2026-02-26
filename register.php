@@ -128,11 +128,36 @@ $ref_code = isset($_GET['ref']) ? $_GET['ref'] : NULL;
             <input type="hidden" name="ref_code" value="<?php echo $ref_code; ?>">
 
             <div class="form-group">
-                <label>Student ID (if applicable)</label>
+                <label>Student ID (if from UNESWA)</label>
                 <input type="text" name="student_ID" placeholder="Leave blank if not applicable">
             </div>
 
+           
             <div class="form-group">
+                <label>Institution</label>
+                <input type="text" name="institution" placeholder="University/Organization" required>
+            </div>
+
+            <div class="form-group">
+                <label>Highest Education Level</label>
+                <select name="highest_education_level" id="educationLevel" required>
+                    <option value="">-- Select --</option>
+                    <option value="Certificate">Certificate</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Associate Degree">Associate Degree</option>
+                    <option value="Bachelor’s Degree">Bachelor’s Degree</option>
+                    <option value="Master’s Degree">Master’s Degree</option>
+                    <option value="Doctorate (PhD)">Doctorate (PhD)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- "Other" Qualification -->
+            <div class="form-group" id="otherQualificationDiv">
+                <label>Please specify your qualification</label>
+                <input type="text" name="other_qualification" placeholder="Enter your qualification">
+            </div>
+ <div class="form-group">
                 <label>Current Title</label>
                 <select name="current_title" required>
                     <option value="">-- Select --</option>
@@ -146,35 +171,6 @@ $ref_code = isset($_GET['ref']) ? $_GET['ref'] : NULL;
             </div>
 
             <div class="form-group">
-                <label>Institution</label>
-                <input type="text" name="institution" placeholder="University/Organization" required>
-            </div>
-
-            <div class="form-group">
-                <label>Highest Education Level</label>
-                <select name="highest_education_level" id="educationLevel" required>
-                    <option value="">-- Select --</option>
-                    <option value="Certificate">Certificate</option>
-                    <option value="Diploma">Diploma</option>
-                    <option value="Bachelor’s Degree">Bachelor’s Degree</option>
-                    <option value="Master’s Degree">Master’s Degree</option>
-                    <option value="Doctorate (PhD)">Doctorate (PhD)</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <!-- "Other" Qualification -->
-            <div class="form-group" id="otherQualificationDiv">
-                <label>Please specify your qualification</label>
-                <input type="text" name="other_qualification" placeholder="Enter your qualification">
-            </div>
-
-            <div class="form-group">
-                <label>Date of Birth</label>
-                <input type="date" name="date_of_birth">
-            </div>
-
-            <div class="form-group">
                 <label>Name</label>
                 <input type="text" name="name" required>
             </div>
@@ -182,6 +178,10 @@ $ref_code = isset($_GET['ref']) ? $_GET['ref'] : NULL;
             <div class="form-group">
                 <label>Surname</label>
                 <input type="text" name="surname" required>
+            </div>
+             <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="date_of_birth">
             </div>
 
             <div class="form-group">
@@ -294,7 +294,7 @@ $ref_code = isset($_GET['ref']) ? $_GET['ref'] : NULL;
 
         if (this.value === 'Debit/Credit Card') {
             bankDetails.style.display = 'block';
-            proofDiv.style.display = 'block';
+            proofDiv.style.display = 'none';
         } else if (this.value === 'Mobile Money') {
             mobileDetails.style.display = 'block';
             proofDiv.style.display = 'block';

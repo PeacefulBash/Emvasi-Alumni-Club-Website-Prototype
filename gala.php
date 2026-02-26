@@ -74,7 +74,7 @@
                 <div class="detail-column">
                     <div class="detail-pair">
                         <strong>Date:</strong>
-                        <span>November 24, 2025</span>
+                        <span>4 December, 2025</span>
                     </div>
                     <div class="detail-pair">
                         <strong>Time:</strong>
@@ -108,33 +108,61 @@
             }
             ?>
 
-            <form action="gala_process.php" method="POST">
-                <label for="name_or_organization">Name or Organization</label>
-                <input type="text" name="name_or_organization" id="name_or_organization" placeholder="Your full name or company name" required>
+            <form action="gala_process.php" method="POST" enctype="multipart/form-data">
+    <label for="name_or_organization">Name or Organization</label>
+    <input type="text" name="name_or_organization" id="name_or_organization" placeholder="Your full name or company name" required>
 
-                <label for="email">Email</label>
-                <input type="email" name="email" id="email" placeholder="you@example.com" required>
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" placeholder="you@example.com" required>
 
-                <label for="phone">Phone Number</label>
-                <input type="text" name="phone" id="phone" placeholder="+268 7XXXXXXXX" required>
+    <label for="phone">Phone Number</label>
+    <input type="text" name="phone" id="phone" placeholder="+268 7XXXXXXXX" required>
 
-                <label for="booking_type">Booking Type</label>
-                <select name="booking_type" id="booking_type" required>
-                    <option value="">-- Select --</option>
-                    <option value="individual">Individual Seat (E800)</option>
-                    <option value="corporate">Corporate Table (10 seats, E30,000)</option>
-                </select>
+    <label for="booking_type">Booking Type</label>
+    <select name="booking_type" id="booking_type" required>
+        <option value="">-- Select --</option>
+        <option value="individual">Individual Seat (E800)</option>
+        <option value="corporate">Corporate Table (10 seats, E30,000)</option>
+    </select>
 
-                <label for="seats_booked">Volume</label>
-                <input type="number" name="seats_booked" id="seats_booked" placeholder="1 for individual, 10 for corporate table" min="1" required>
+    <label for="seats_booked">Volume</label>
+    <input type="number" name="seats_booked" id="seats_booked" placeholder="1 for individual, 10 for corporate table" min="1" required>
 
-                <input type="hidden" name="payment" value="pending">
+    <label for="payment_method">Payment Method</label>
+    <select name="payment_method" id="payment_method" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="mobile_money">Mobile Money</option>
+        <option value="deltapay">DeltaPay</option>
+        <option value="debit_order">Debit Order</option>
+    </select>
 
-                <label for="total_amount">Total Amount (E)</label>
-                <input type="number" name="total_amount" id="total_amount" placeholder="Automatically calculated" readonly>
+    <!-- Upload proof for Mobile Money / DeltaPay -->
+    <div id="proof_section" style="display: none;">
+        <label for="proof_of_payment">Upload Proof of Payment</label>
+        <input type="file" name="proof_of_payment" id="proof_of_payment" accept=".jpg,.jpeg,.png,.pdf">
+    </div>
 
-                <button type="submit">Book Now</button>
-            </form>
+    <!-- Debit Order Details -->
+    <div id="bank_section" style="display: none;">
+        <label for="bank_name">Bank Name</label>
+        <input type="text" name="bank_name" id="bank_name" placeholder="e.g., FNB Eswatini">
+
+        <label for="branch_name">Branch Name</label>
+        <input type="text" name="branch_name" id="branch_name" placeholder="e.g., Matsapha">
+
+        <label for="branch_code">Branch Code</label>
+        <input type="text" name="branch_code" id="branch_code" placeholder="e.g., 123456">
+
+        <label for="debit_amount">Amount to Debit (E)</label>
+        <input type="number" name="debit_amount" id="debit_amount" placeholder="Same as total amount" step="0.01">
+    </div>
+
+    <label for="total_amount">Total Amount (E)</label>
+    <input type="number" name="total_amount" id="total_amount" placeholder="Automatically calculated" readonly>
+
+    <button type="submit">Book Now</button>
+</form>
+
         </section>
     </section>
 </main>
@@ -159,4 +187,20 @@ function updateTotal() {
 
 bookingType.addEventListener('change', updateTotal);
 seatsInput.addEventListener('input', updateTotal);
+const paymentMethod = document.getElementById('payment_method');
+const proofSection = document.getElementById('proof_section');
+const bankSection = document.getElementById('bank_section');
+
+paymentMethod.addEventListener('change', function() {
+    if (paymentMethod.value === 'mobile_money' || paymentMethod.value === 'deltapay') {
+        proofSection.style.display = 'block';
+        bankSection.style.display = 'none';
+    } else if (paymentMethod.value === 'debit_order') {
+        proofSection.style.display = 'none';
+        bankSection.style.display = 'block';
+    } else {
+        proofSection.style.display = 'none';
+        bankSection.style.display = 'none';
+    }
+});
 </script>
